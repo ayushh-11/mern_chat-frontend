@@ -3,6 +3,7 @@ import axios from 'axios'
 import { useSocketContext } from '../context/SocketContext'
 import { useAuthContext } from '../context/AuthContext'
 import { API_URL } from '../config/api'
+import { getAuthHeaders } from '../config/authHeaders'
 
 function UseGetUser() {
     const [user, setUser] = useState([])
@@ -11,7 +12,9 @@ function UseGetUser() {
 
     const getUsers = () => {
         axios.defaults.withCredentials = true;
-        return axios.get(`${API_URL}/api/chats`)
+        return axios.get(`${API_URL}/api/chats`, {
+            headers: getAuthHeaders(authUser),
+        })
             .then(response => {
                 setUser(Array.isArray(response.data) ? response.data : []);
             })

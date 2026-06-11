@@ -7,6 +7,7 @@ import { useState } from 'react';
 import axios from 'axios'
 import { API_URL } from '../config/api';
 import { useAuthContext } from '../context/AuthContext';
+import { getAuthHeaders } from '../config/authHeaders';
 
 
 function Conversation() {
@@ -20,7 +21,9 @@ function Conversation() {
       return;
     e.preventDefault();
     axios.defaults.withCredentials = true;
-    axios.post(`${API_URL}/api/message/send/${selectedChat._id}`,{msg})
+    axios.post(`${API_URL}/api/message/send/${selectedChat._id}`,{msg}, {
+      headers: getAuthHeaders(authUser),
+    })
       .then(response => {
         if(response){
           console.log(response)
